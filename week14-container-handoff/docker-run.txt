@@ -1,0 +1,43 @@
+
+
+docker run -d --name helpdesk-web --restart unless-stopped -p 8080:80 -v helpdesk-data:/usr/share/nginx/html nginx:1.25-alpine
+
+
+
+
+
+## Container Operational Handoff (`helpdesk-web`)
+
+### Deployment & Verification
+* **Exact Start Command:**
+  ```bash
+  docker run -d --name helpdesk-web --restart unless-stopped -p 8080:80 -v helpdesk-data:/usr/share/nginx
+  /html nginx:1.25-alpine
+  ```
+* **Verification URL:** `http://localhost:8080` (Verify from the host via `curl -I http://localhost:8080`, expecting `HTTP/1.1 200 OK`).
+* **Expected `docker ps` State:** Container named `helpdesk-web` running `nginx:1.25-alpine` with status `Up` and port mapping `0.0.0.0:8080->80/tcp`.
+* **Logs Command:** `docker logs --tail 100 helpdesk-web`
+* **Inspect Command:** `docker inspect helpdesk-web`
+
+### Persistence, Restart, & Lifecycle Management
+* **Volume Decision:** Persistent web content is stored in the named Docker volume `helpdesk-data` mounted to `/usr/share/nginx/html`. This ensures site files survive container restarts, crashes, and image updates.
+* **Restart Behavior:** Configured with `--restart unless-stopped`. Docker will automatically restart `helpdesk-web` if the container process crashes or when the host VM reboots, unless an administrator manually runs `docker stop helpdesk-web`.
+* **Stop / Start Commands:**
+  * Stop: `docker stop helpdesk-web`
+  * Start: `docker start helpdesk-web`
+* **Rollback Command:** If a newer image tag fails after deployment, stop and remove the broken container while keeping the volume intact, then re-deploy the verified `nginx:1.25-alpine` tag:
+  ```bash
+  docker stop helpdesk-web && docker rm helpdesk-web
+  docker run -d --name helpdesk-web --restart unless-stopped -p 8080:80 -v helpdesk-data:/usr/share/nginx/html nginx:1.25-alpine
+  ```
+* **Cleanup Warning:** Do **not** run `docker rm -f helpdesk-web` during normal operations or before capturing all verification evidence, as it permanently deletes the container instance. Never pass the `-v` flag to `docker rm` unless you intend to destroy persistent data, and never run `docker volume rm helpdesk-data` without an approved backup.
+
+### Troubleshooting Guide
+
+| Symptom | Likely Cause | Diagnostic & Fix |
+| :--- | :--- | :--- |
+| **Image pull denied** | Typo in the image name/tag, missing authentication for a private registry, or host DNS/network failure. | Verify the tag (`nginx:1.25-alpine`), check network connectivity, or authenticate with `docker login` before retrying `docker pull`. |
+| **Port already allocated** | Another host process or container is already listening on TCP port `8080`. | Run `ss -tlnp \| grep ':8080'` or `docker ps` to identify the conflicting service, stop it, or bind a free host port (e.g., `-p 8081:80`). |
+| **Container exits immediately** | Invalid Nginx configuration syntax, corrupted entrypoint, or runtime crash inside the container. | Run `docker logs helpdesk-web` and `docker inspect helpdesk-web --format '{{json .State}}'` to check the exit code and error message. |
+| **`curl` connection refused** | The container is stopped/exited, the `-p 8080:80` port mapping is missing, or the app is bound only to `127.0.0.1` inside the container. | Check `docker ps -a` to confirm status is `Up` with `0.0.0.0:8080->80/tcp`, and verify logs show the server listening on `0.0.0.0:80`. |
+| **Data missing after recreation** | The container was recreated without `-v helpdesk-data:/usr/share/nginx/html`, or a different volume/path was mounted. | Run `docker volume ls` and `docker inspect helpdesk-web --format '{{json .Mounts}}'` to confirm `helpdesk-data` is attached to `/usr/share/nginx/html`. |
