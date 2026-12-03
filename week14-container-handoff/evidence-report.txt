@@ -1,0 +1,32 @@
+=== CVNP1601-W14 Evidence Report ===
+Generated : 2026-12-03 19:08:27
+Host      : cvnp1601-lab
+Week      : 14
+Folder    : /home/zainwright/cvnp1601-portfolio/week14-container-handoff
+
+[RUNTIME STATE — docker --version / docker ps]
+  version   : Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+  CONTAINER ID   IMAGE               COMMAND                  CREATED        STATUS        PORTS                                     NAMES
+  18025f22b87b   nginx:1.25-alpine   "/docker-entrypoint.…"   15 hours ago   Up 15 hours   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   helpdesk-web
+
+[VOLUME STATE — docker volume ls]
+  DRIVER    VOLUME NAME
+  local     helpdesk-data
+
+[HOST PORT STATE — ss -tlnp :8080]
+  LISTEN 0      4096         0.0.0.0:8080       0.0.0.0:*          
+LISTEN 0      4096            [::]:8080          [::]:*          
+
+[REQUIRED FILES]
+  README.md : FOUND (463 bytes)
+  docker-run.txt : FOUND (3649 bytes)
+  tech-lead-note.md : FOUND (601 bytes)
+  troubleshooting-narrative.md : FOUND (673 bytes)
+  week14-diagnosis.md : FOUND (1616 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week14-container-handoff/.
+Screenshots of container launch/verification evidence are not checked above (binary/non-deterministic
+filenames) but are still required per the Submission Checklist.
