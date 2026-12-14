@@ -1,0 +1,58 @@
+=== CVNP1601-W09 Evidence Report ===
+Generated : 2026-12-14 07:40:16
+Host      : cvnp1601-lab
+Week      : 09
+Folder    : /home/zainwright/cvnp1601-portfolio/week09-process-triage
+
+[PROCESS SNAPSHOT — ps aux --sort=-%cpu (top 10)]
+  USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+  root        7006  0.1  0.2 315928  9756 ?        Ssl  Dec13   1:58 /usr/bin/vmtoolsd
+  root        6936  0.0  1.2 1793216 47796 ?       Ssl  Dec13   1:11 /usr/bin/containerd
+  root       22369  0.0  0.0      0     0 ?        I    06:56   0:01 [kworker/0:1-events]
+  root       22383  0.0  0.0      0     0 ?        I    06:56   0:01 [kworker/1:1-events]
+  root       22130  0.0  0.0      0     0 ?        I    05:50   0:01 [kworker/0:3-rcu_par_gp]
+  zainwri+    3928  0.0  0.1  15108  7132 ?        S    Dec13   0:13 sshd: zainwright@pts/0
+  root       22215  0.0  0.0      0     0 ?        I    06:35   0:00 [kworker/u257:4-events_unbound]
+  root        1659  0.0  0.2 1233608 11048 ?       Sl   Dec12   0:17 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 18025f22b87b676d53ee856d861137a4bef04ca97a5531758f87a36eb654bddf -address /run/containerd/containerd.sock
+  root        7379  0.0  0.6 354648 27580 ?        SLsl Dec13   0:07 /sbin/multipathd -d -s
+
+[NGINX SERVICE STATE]
+  is-active : active
+  is-enabled: enabled
+
+[RECENT JOURNAL — journalctl -u nginx -n 20 --no-pager]
+  Dec 12 17:25:07 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 04:43:02 cvnp1601-lab systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 04:43:02 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 13 04:43:02 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 04:43:02 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 04:43:02 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 04:48:42 cvnp1601-lab systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 04:48:42 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 13 04:48:42 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 04:48:42 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 04:48:42 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 05:01:47 cvnp1601-lab systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 05:01:47 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 13 05:01:47 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 05:01:47 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 05:01:47 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 06:53:07 cvnp1601-lab systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+  Dec 13 06:53:07 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 13 06:53:07 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  Dec 13 06:53:07 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+
+[REQUIRED FILES]
+  README.md : FOUND (541 bytes)
+  week1-cheatsheet.txt : NOT FOUND
+  tech-lead-note.md : FOUND (607 bytes)
+  troubleshooting-narrative.md : FOUND (546 bytes)
+  incident-worklog.md : FOUND (1382 bytes)
+  week9-diagnosis.md : FOUND (1113 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week09-process-triage/.
+Remember to also commit your timestamped journalctl capture file from Task 4 — it is not
+checked above because its filename includes a timestamp, but it is still required.
