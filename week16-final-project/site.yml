@@ -1,0 +1,67 @@
+---
+- name: Prepare Linux host and deploy containerized internal web service
+  hosts: web
+  become: true
+  vars:
+    app_dir: /opt/final-web
+    container_name: final-web
+    image_tag: nginx:1.25-alpine
+    host_port: 8080
+    volume_name: final_web_data
+
+  tasks:
+    - name: Install Docker runtime and Python Docker SDK
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - python3-docker
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker daemon is running and enabled on boot
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create application directory with least-privilege permissions
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Copy custom index page with least-privilege permissions
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: "{{ app_dir }}/index.html"
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Ensure named Docker volume exists for persistent data
+      community.docker.docker_volume:
+        name: "{{ volume_name }}"
+        state: present
+
+    - name: Deploy containerized web service with explicit settings
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ host_port }}:80"
+        volumes:
+          - "{{ volume_name }}:/var/cache/nginx"
+          - "{{ app_dir }}/index.html:/usr/share/nginx/html/index.html:ro"
+
+    - name: Verify web service returns HTTP 200 on host port
+      ansible.builtin.uri:
+        url: "http://localhost:{{ host_port }}"
+        status_code: 200
+      register: service_check
+      retries: 5
+      delay: 2
+      until: service_check.status == 200

@@ -1,0 +1,27 @@
+
+PLAY [Prepare Linux host and deploy containerized internal web service] ********
+
+TASK [Gathering Facts] *********************************************************
+ok: [finalvm]
+
+TASK [Install Docker runtime and Python Docker SDK] ****************************
+changed: [finalvm]
+
+TASK [Ensure Docker daemon is running and enabled on boot] *********************
+ok: [finalvm]
+
+TASK [Create application directory with least-privilege permissions] ***********
+changed: [finalvm]
+
+TASK [Copy custom index page with least-privilege permissions] *****************
+changed: [finalvm]
+
+TASK [Ensure named Docker volume exists for persistent data] *******************
+changed: [finalvm]
+
+TASK [Deploy containerized web service with explicit settings] *****************
+fatal: [finalvm]: FAILED! => {"changed": false, "msg": "Error starting container 3cb30b87e13243e5707c86b8950f91973c1c84adf280d179e6dab010374008cd: 500 Server Error for http+docker://localhost/v1.52/containers/3cb30b87e13243e5707c86b8950f91973c1c84adf280d179e6dab010374008cd/start: Internal Server Error (\"failed to set up container networking: driver failed programming external connectivity on endpoint final-web (62fe5536de53cfa33b7274f7b2aeca2adfc1f62d85d94feee7d61a15493137f0): Bind for 0.0.0.0:8080 failed: port is already allocated\")"}
+
+PLAY RECAP *********************************************************************
+finalvm                    : ok=6    changed=4    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

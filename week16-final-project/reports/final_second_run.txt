@@ -1,0 +1,30 @@
+
+PLAY [Prepare Linux host and deploy containerized internal web service] ********
+
+TASK [Gathering Facts] *********************************************************
+ok: [finalvm]
+
+TASK [Install Docker runtime and Python Docker SDK] ****************************
+ok: [finalvm]
+
+TASK [Ensure Docker daemon is running and enabled on boot] *********************
+ok: [finalvm]
+
+TASK [Create application directory with least-privilege permissions] ***********
+ok: [finalvm]
+
+TASK [Copy custom index page with least-privilege permissions] *****************
+ok: [finalvm]
+
+TASK [Ensure named Docker volume exists for persistent data] *******************
+ok: [finalvm]
+
+TASK [Deploy containerized web service with explicit settings] *****************
+changed: [finalvm]
+
+TASK [Verify web service returns HTTP 200 on host port] ************************
+ok: [finalvm]
+
+PLAY RECAP *********************************************************************
+finalvm                    : ok=8    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
